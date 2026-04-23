@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heshima ya Mke kwa Mume | Pastor Aloyce</title>
+    <style>
+        :root {
+            --bg-color: #fcfaf8;
+            --card-bg: #ffffff;
+            --text-color: #2d3436;
+            --accent-color: #008080; /* Teal */
+            --header-grad: linear-gradient(135deg, #2c3e50, #008080);
+            --border-color: #eee;
+            --font-family: 'Georgia', serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --accent-color: #2dd4bf;
+            --header-grad: linear-gradient(135deg, #1e293b, #0f172a);
+            --border-color: #334155;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            line-height: 1.8;
+        }
+
+        /* Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 5px;
+            background: transparent;
+            z-index: 1000;
+        }
+        #progress-bar {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            position: sticky;
+            top: 5px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 999;
+            flex-wrap: wrap;
+        }
+
+        .toolbar button, .toolbar select {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Hero Section */
+        header {
+            background: var(--header-grad);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 800px;
+            height: 300px;
+            margin: 20px auto;
+            border-radius: 15px;
+            background: url('https://images.unsplash.com/photo-1520850838945-20745e1e7c19?auto=format&fit=crop&q=80&w=800') center/cover;
+            display: block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .container { max-width: 800px; margin: auto; padding: 20px; }
+
+        .point {
+            background: var(--card-bg);
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        blockquote {
+            border-left: 4px solid var(--accent-color);
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 128, 128, 0.05);
+            font-style: italic;
+        }
+
+        .verse { font-weight: bold; color: var(--accent-color); }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 50px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .quiz-card {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            display: none; /* Hide all initially */
+        }
+        .quiz-card.active { display: block; }
+
+        .options-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px;
+            margin: 5px 0;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .options-btn:hover { background: var(--accent-color); color: white; }
+
+        .answer-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e3f2fd;
+            color: #0d47a1;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 50px;
+            background: var(--header-grad);
+            color: white;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 20px; }
+            .toolbar { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="progress-container"><div id="progress-bar"></div></div>
+
+<div class="toolbar">
+    <button onclick="toggleTheme()">🌓 Dark Mode</button>
+    <select onchange="changeFont(this.value)">
+        <option value="serif">Serif</option>
+        <option value="sans-serif">Sans-Serif</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="monospace">Monospace</option>
+    </select>
+    <button onclick="changeFontSize(1)">A+</button>
+    <button onclick="changeFontSize(-1)">A-</button>
+</div>
+
+<header>
+    <h1>Mambo gani ambayo mwanaume anapaswa kuyafanya kwa mke wake na kwa familia yake ili kuongeza heshima ya mke kwa mume</h1>
+    <p>Mwandishi: <strong>Pastor Aloyce</strong> | Tarehe: 17 April 2026</p>
+    <div class="hero-img"></div>
+</header>
+
+<div class="container" id="article-body">
+    <p>Biblia inaonyesha wazi kuwa mwanaume anapofanya wajibu wake kwa usahihi, mke “huona” na kujibu kwa heshima.</p>
+
+    <div class="point">
+        <h2>1. Mwanaume ampende mke kwa upendo wa sadaka</h2>
+        <p class="verse">Andiko kuu: Waefeso 5:25</p>
+        <blockquote>“Waume, wapendeni wake zenu, kama Kristo naye alivyolipenda Kanisa…”</blockquote>
+        <p>Huu sio upendo wa maneno, bali wa kujitoa. <strong>Maana yake kwa vitendo:</strong></p>
+        <ul>
+            <li>Kujitoa kwa ajili ya ustawi wake (kimwili, kihisia, kiroho)</li>
+            <li>Kumweka mke kama kipaumbele</li>
+            <li>Kuacha ubinafsi</li>
+        </ul>
+    </div>
+
+    <div class="point">
+        <h2>2. Mwanaume aongoze kwa upendo, sio kwa mabavu</h2>
+        <p class="verse">Andiko: Waefeso 5:23</p>
+        <blockquote>“Mume ni kichwa cha mke…”</blockquote>
+        <p>Uongozi sahihi unajumuisha kusikiliza kwa hekima na kumshirikisha mke kwenye maamuzi.</p>
+    </div>
+
+    <div class="point">
+        <h2>3. Mheshimu mke wako waziwazi</h2>
+        <p class="verse">Andiko: 1 Petro 3:7</p>
+        <blockquote>“Kaeni na wake zenu kwa akili… mkiwapa heshima…”</blockquote>
+        <p>Heshima inaonekana kwa namna unavyoongea naye na kumtambulisha mbele ya watu.</p>
+    </div>
+
+    <div class="point">
+        <h2>4. Mpe muda na umakini wa kweli</h2>
+        <p>Wanaume wengi hutoa pesa lakini hawatoi uwepo wao. Mwanamke anahitaji uwepo wako zaidi ya mali.</p>
+    </div>
+
+    <div class="point">
+        <h2>5. Timiza wajibu wa ndoa kikamilifu</h2>
+        <p class="verse">Andiko: 1 Wakorintho 7:3</p>
+        <blockquote>“Mume atimize wajibu wake wa ndoa kwa mkewe…”</blockquote>
+    </div>
+
+    <div class="point">
+        <h2>6. Linda amani ya nyumba</h2>
+        <p class="verse">Andiko: Methali 17:1</p>
+        <p>Mwanaume ndiye mtengeneza mazingira na chanzo cha usalama wa familia.</p>
+    </div>
+
+    <div class="point">
+        <h2>7. Kuwa mfano wa kiroho ndani ya familia</h2>
+        <p>Wewe ni kuhani wa nyumba. Ongoza maombi na fundisha Neno kwa vitendo.</p>
+    </div>
+
+    <div class="point">
+        <h2>8. Thamini mchango wa mke wako</h2>
+        <p>Mshukuru mke wako na tambua juhudi zake za kila siku kwa familia.</p>
+    </div>
+
+    <div class="point">
+        <h2>9. Kuwa mwaminifu na mwenye uwazi</h2>
+        <p>Heshima hujengwa juu ya uaminifu na uwajibikaji, si siri na usaliti.</p>
+    </div>
+
+    <hr>
+    
+    <section class="faq-section">
+        <h2>Interactive Q&A: Tathmini ya Uelewa</h2>
+        <div id="quiz-container">
+            </div>
+        <div id="quiz-results" style="margin-top:20px; font-weight:bold; color:var(--accent-color);"></div>
+    </section>
+
+</div>
+
+<div class="footer">
+    <p>Imeandaliwa na Pastor Aloyce</p>
+    <p>Disciples Community Church Kisesa Mwanza</p>
+    <p>© 2026 - Heshima ya Kweli Huanza na Wewe.</p>
+</div>
+
+<script>
+    // Theme Toggle
+    function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        body.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    // Font Customizer
+    function changeFont(font) {
+        document.getElementById('article-body').style.setProperty('--font-family', font);
+    }
+
+    // Text Resizer
+    let currentFontSize = 18;
+    function changeFontSize(delta) {
+        currentFontSize += delta;
+        document.getElementById('article-body').style.fontSize = currentFontSize + 'px';
+    }
+
+    // Progress Bar
+    window.onscroll = function() {
+        let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        let scrolled = (winScroll / height) * 100;
+        document.getElementById("progress-bar").style.width = scrolled + "%";
+    };
+
+    // Quiz Data
+    const questions = [
+        { q: "Andiko gani linasema mume ampende mke kama Kristo alivyopenda Kanisa?", a: "Waefeso 5:25", options: ["Mwanzo 1:1", "Waefeso 5:25", "Yohana 3:16"] },
+        { q: "Mwanamke anahitaji nini zaidi ya mali?", a: "Uwepo na umakini wa mume", options: ["Gari jipya", "Uwepo na umakini wa mume", "Kuhama nyumba"] },
+        { q: "Uongozi wa mume unapaswa kuwa wa aina gani?", a: "Uongozi wa upendo na hekima", options: ["Uongozi wa mabavu", "Uongozi wa upendo na hekima", "Kutochukua hatua yoyote"] },
+        { q: "Nini madhara ya uongozi wa mabavu?", a: "Huzaa hofu badala ya heshima", options: ["Huongeza upendo", "Huzaa hofu badala ya heshima", "Huleta utajiri"] },
+        { q: "Andiko la 1 Petro 3:7 linazungumzia nini?", a: "Kumheshimu mke ili maombi yasizuiliwe", options: ["Kupata fedha", "Kumheshimu mke ili maombi yasizuiliwe", "Kujenga nyumba"] },
+        { q: "Nani anaitwa 'Kuhani wa nyumba'?", a: "Mwanaume (Mume)", options: ["Mwanaume (Mume)", "Mke", "Watoto"] },
+        { q: "Heshima ya mke kwa mume ni kitu cha kudai kwa lazima?", a: "Hapana, ni matokeo ya maisha ya mume", options: ["Ndiyo, ni lazima", "Hapana, ni matokeo ya maisha ya mume", "Sijui"] },
+        { q: "Mwanaume anapaswa kufanya nini anapofanya maamuzi ya familia?", a: "Kumshirikisha na kumsikiliza mke", options: ["Kuamua peke yake", "Kumshirikisha na kumsikiliza mke", "Kutoamua chochote"] },
+        { q: "Ni nini kinavunja heshima haraka zaidi?", a: "Uongo na usaliti", options: ["Umaskini", "Uongo na usaliti", "Kuchelewa kurudi nyumbani"] },
+        { q: "Neno la mwisho la Pastor Aloyce linasemaje?", a: "Heshima ya kweli huanza na wewe kubadilika", options: ["Nunua zawadi nyingi", "Heshima ya kweli huanza na wewe kubadilika", "Wanawake ni vigumu kuwaelewa"] }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function loadQuiz() {
+        const container = document.getElementById('quiz-container');
+        questions.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = `quiz-card ${index === 0 ? 'active' : ''}`;
+            card.id = `q-${index}`;
+            card.innerHTML = `
+                <p><strong>Swali la ${index + 1}:</strong> ${item.q}</p>
+                ${item.options.map(opt => `<button class="options-btn" onclick="checkAnswer(${index}, '${opt}')">${opt}</button>`).join('')}
+                <div class="answer-box" id="ans-${index}">
+                    <strong>Jibu Sahihi:</strong> ${item.a}
+                    <br><button onclick="nextQuestion(${index})" style="margin-top:10px; padding:5px 10px; cursor:pointer;">Swali Linalofuata</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function checkAnswer(index, choice) {
+        if(choice === questions[index].a) {
+            score++;
+        }
+        document.getElementById(`ans-${index}`).style.display = 'block';
+        // Disable buttons after choice
+        const btns = document.querySelectorAll(`#q-${index} .options-btn`);
+        btns.forEach(b => b.disabled = true);
+    }
+
+    function nextQuestion(index) {
+        document.getElementById(`q-${index}`).classList.remove('active');
+        if (index + 1 < questions.length) {
+            document.getElementById(`q-${index + 1}`).classList.add('active');
+        } else {
+            const percentage = (score / questions.length) * 100;
+            document.getElementById('quiz-results').innerHTML = `Zoezi Limekamilika! Alama zako: ${score}/${questions.length} (${percentage}%)`;
+        }
+    }
+
+    window.onload = loadQuiz;
+</script>
+
+</body>
+</html>
